@@ -754,14 +754,14 @@ span.chip:hover{background:var(--chip)!important;padding:7px 14px 7px 12px!impor
     if(!settled){setBar("");return}
     if(!owner){setBar(`<p><b>This is a sample.</b> To see your own day here, make your own copy of this artifact, then connect your apps in it.</p>`);return}
     setBar(can?`<p><b>This is a sample.</b> Build yours from Google Calendar, Gmail, Slack and Linear. Claude reads them, and changes nothing.</p>${BUILD("Build my brief")}${PLAN}`
-      :`<p><b>This is a sample.</b> Your apps can't be reached from this view. Open this artifact on claude.ai to build your own, or set it up from a chat.</p>${PLAN}`);
+      :`<p><b>This is a sample.</b> Your apps can't be reached from this view. Open this artifact on claude.ai to build your own, or set it up from Claude Code.</p>${PLAN}`);
   };
   document.addEventListener("click",async e=>{
     const b=e.target.closest("[data-do]");if(!b)return;
     if(b.dataset.do==="build")build();
     if(b.dataset.do==="plan"){
       const was=b.textContent,ok=await copyText(schedule());
-      b.textContent=ok?"Copied. Paste it in a new Claude chat":"Could not copy";note.textContent=b.textContent;setTimeout(()=>{b.textContent=was;note.textContent=""},5000);
+      b.textContent=ok?"Copied. Paste it in Claude Code":"Could not copy";note.textContent=b.textContent;setTimeout(()=>{b.textContent=was;note.textContent=""},5000);
     }
   });
 

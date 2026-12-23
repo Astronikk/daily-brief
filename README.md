@@ -4,7 +4,9 @@ A one-page morning brief that Claude writes from your own calendar, email, messa
 
 ![Daily Brief on a desktop, with sample content](docs/desktop.jpg)
 
-It runs as a [Claude artifact](https://claude.ai), so there is no server and no API key. There is also an optional iPhone widget.
+It runs inside Claude as an [artifact](https://support.claude.com/en/articles/17153992-create-and-use-artifacts), so there is no server and no API key. There is also an optional iPhone widget.
+
+**Setting it up:** [what you need](#what-you-need) · [where to use it](#where-to-use-it) · [set it up](#set-it-up) · [every morning](#have-it-ready-every-morning) · [iPhone widget](#iphone-widget-optional) · [problems](#if-something-goes-wrong)
 
 ## What it does
 
@@ -13,29 +15,66 @@ It runs as a [Claude artifact](https://claude.ai), so there is no server and no 
 - Reads Google Calendar, Gmail, Slack and Linear. It only reads them. If one is missing or fails, it says so and builds from the rest.
 - Keeps your briefs in the artifact's own storage, which only its owner can read. Anyone else who opens the page sees a made-up sample.
 
+## What you need
+
+- **A paid Claude plan:** Pro, Max, Ultra, Team or Enterprise. The Free plan does not include artifacts that use your apps and save data.
+- **The Claude desktop app**, for the setup. [Download it here](https://claude.com/download).
+- **At least one of these apps connected** in [Claude's connector settings](https://claude.ai/customize/connectors): Google Calendar, Gmail, Slack or Linear. Google Calendar makes the biggest difference.
+
+## Where to use it
+
+| | Use it for | Notes |
+|---|---|---|
+| **Claude Code** (the Code tab in the desktop app) | Setting it up | The tested way. It can read the downloaded folder and create the page from it |
+| **Claude** (web or desktop app) | Reading and building your brief every day | The best place for it. Your brief is in your Artifacts list |
+| **Claude Duet** | Opening the brief, if you already use Duet | It works with the same artifacts as Claude. Setting up from Duet is untested |
+| **Claude on a phone** | A quick look | Building a brief on a phone is untested |
+
+A normal Claude chat is not the place to set it up: it does not have the folder.
+
 ## Set it up
 
-You need a Claude account that can publish artifacts, with the apps you want connected in [Claude's connector settings](https://claude.ai/customize/connectors).
+It takes a few clicks and one message to Claude.
 
-1. Clone or download this repository and open the folder in Claude Code.
-2. Send Claude this:
+1. **Download it.** On this page, click the green **Code** button, then **Download ZIP**. Unzip it. You get a folder called `daily-brief-main`.
+2. **Open it in Claude.** In the Claude desktop app, open the **Code** tab and start a new session on this computer, not in the cloud. Choose the `daily-brief-main` folder, the one with `README.md` directly inside. If Claude asks whether you trust the folder, look through it first if you like, then allow it.
+3. **Send this message:**
 
    ```text
-   Publish index.html as a new private artifact called "Daily Brief". Then declare the capabilities in capabilities.json on it, exactly as written.
+   Set up my Daily Brief by following SETUP.md.
    ```
 
-3. Open the artifact, click **Build my brief**, and allow the apps when asked.
+4. **Approve two things when asked:** creating the page in your account, and setting what the page may use (your four apps, Claude, and its own private storage). Claude then gives you the link.
+5. **Open the link and click Build my brief.** Allow the apps when Claude asks. The first brief takes a minute or two.
 
-To have it ready every morning, click **Have it ready every weekday** on the page. It copies a request that you paste into a new Claude chat, which sets up a scheduled task in the cloud.
+That's it. The page is private to you.
+
+## Have it ready every morning
+
+Click **Have it ready every weekday** on your page, then paste what it copied into a Claude Code session. Claude sets up a scheduled task that runs in the cloud, so your computer can be off. It is set for 7:30 AM on weekdays. Tell Claude if you want another time. This task can also read meeting notes, such as Granola, if you have them connected.
+
+If you skip this, the page builds the day's brief when you first open it, once you have built one there.
 
 ## iPhone widget (optional)
 
 The widget uses the free [Scriptable](https://scriptable.app) app, and a scheduled task in the Claude desktop app on a Mac. The Mac has to be awake with Claude open when the task runs.
 
-1. Install Scriptable and open it once, with iCloud Drive on and the same Apple ID as the Mac.
-2. In `widget/Daily Brief.js`, paste your artifact's link into `BRIEF_PAGE`. Copy the file into the Scriptable folder in iCloud Drive.
-3. In `widget/task.md`, replace `PASTE_YOUR_ARTIFACT_LINK_HERE`. In the Claude desktop app, create a local scheduled task for weekday mornings with that text as its instructions, and run it once to approve what it asks for.
-4. Add a Scriptable widget to your Home Screen, edit it, and set **Script** to **Daily Brief**. To see sample content, set **Parameter** to `sample`.
+1. On your iPhone, install Scriptable and open it once. Use iCloud Drive with the same Apple ID as your Mac.
+2. In your Claude Code session, send this:
+
+   ```text
+   Help me set up the iPhone widget by following SETUP.md.
+   ```
+
+   Claude puts your page's link in the widget, copies it to Scriptable, and creates the daily task on your Mac. Run that task once while you are there, so you can approve what it asks for.
+3. On your iPhone, add a Scriptable widget to your Home Screen, edit it, and set **Script** to **Daily Brief**. To see sample content, set **Parameter** to `sample`.
+
+<details>
+<summary>Doing it by hand</summary>
+
+Paste your page's link into `BRIEF_PAGE` in `widget/Daily Brief.js`, and copy that file into the Scriptable folder in iCloud Drive. Replace `PASTE_YOUR_ARTIFACT_LINK_HERE` in `widget/task.md`, and use that text as the instructions of a local scheduled task in the Claude desktop app.
+
+</details>
 
 | Size | Shows |
 |---|---|
@@ -45,7 +84,19 @@ The widget uses the free [Scriptable](https://scriptable.app) app, and a schedul
 
 Tap a to-do's circle to mark it done. Tap anywhere else to open the full brief. Widget ticks reach the artifact the next time the task runs.
 
-If you use the widget's task, you do not need the page's own weekday schedule as well.
+The widget's task also fills your page, so do not set up the weekday schedule as well.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| Claude says it cannot publish artifacts | Check that you are signed in to Claude Code with a paid plan. On Team or Enterprise, ask an owner to turn artifacts on |
+| The page says "This is a sample" and has no **Build my brief** button | Open it on claude.ai or in the desktop app, signed in to the account that created it. If the button is still missing, ask Claude to check the page against `capabilities.json` |
+| An app is listed as missing | Connect it, or sign in to it again, in [connector settings](https://claude.ai/customize/connectors), then click **Try again** or the refresh icon, whichever you see |
+| You reached your Claude limit | Wait for it to reset, then click **Try again** or the refresh icon |
+| The widget waits for the first brief | Run the widget's scheduled task once, and give iCloud a minute to sync |
+
+Still stuck? [Open an issue](https://github.com/Astronikk/daily-brief/issues). Leave out anything private from your brief.
 
 ## Change it
 
@@ -53,7 +104,7 @@ If you use the widget's task, you do not need the page's own weekday schedule as
 python3 src/build.py
 ```
 
-This writes `index.html` again from the files in `src/`. Edit those, not `index.html`.
+This writes `index.html` again from the files in `src/`. Edit those, not `index.html`, then ask Claude to update your artifact with it.
 
 | File | Holds |
 |---|---|
@@ -61,6 +112,7 @@ This writes `index.html` again from the files in `src/`. Edit those, not `index.
 | `src/template.html` | The design: styles, painting and fonts |
 | `src/extra.css`, `src/body.html` | Styles and markup for the live page |
 | `src/icons.json` | Built-in app logos. Others load when needed |
+| `SETUP.md` | The steps Claude follows to set it up |
 | `capabilities.json` | What the artifact may use, and who can read its storage |
 
 To read another app, add a reader to `READ` in `src/page.js` and its tools to `capabilities.json`.

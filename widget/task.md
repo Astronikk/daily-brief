@@ -22,7 +22,7 @@ If an app fails, carry on without it, list it under `missing`, and say so at the
 
 ## 3. Write one brief
 - Use only what the sources support. Never invent people, dates or facts.
-- Meetings: keep what the user is going to, including the lunch block. Leave out events they declined, cancelled events, and private routine reminders such as "Wake up" or "Reading". All-day events go only in `allDay`.
+- Meetings: keep what the user is going to, including a lunch or focus block if they have one. Leave out events they declined, cancelled events, and trivial private reminders. All-day events go only in `allDay`.
 - To-dos: at most 5, most important first. The widget shows the first 4. Prefer, in order: someone is waiting on the user, due today or overdue, urgent and moving, then high priority in the current cycle. Skip stale tickets, broad umbrella tickets, automated notices and newsletters. Merge duplicates, such as a Slack ask about a ticket already listed.
 - To-do titles start with a verb, are plain and specific, and stay under 65 characters.
 - A to-do's `id` stays the same from day to day: the ticket number, or a short slug.
