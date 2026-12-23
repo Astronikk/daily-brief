@@ -1,0 +1,52 @@
+<header class="wrap">
+  <div class="top"><p id="date"></p><p class="asof"><span id="asof"></span><button type="button" class="again" id="again" data-do="build" aria-label="Refresh this brief" title="Refresh" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.750 9.750 0 0 1 6.740 2.740L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.750 9.750 0 0 1-6.740-2.740L3 16M3 21v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p></div>
+  <h1 id="title">Daily Brief</h1>
+</header>
+<div class="bar" id="bar" hidden></div>
+
+<!-- Everything below is drawn by the script, from the saved brief or the sample. -->
+<div class="strip" id="strip">
+  <div class="track" id="track" role="group" aria-label="Today's meetings">
+    <div class="sky" role="img" aria-label="Painted landscape running from morning light to night"></div>
+    <div class="gone" id="gone"></div>
+    <svg class="ground" aria-hidden="true" width="100%" height="70"><g filter="url(#earth)"><rect x="-20" y="25" width="110%" height="70" fill="url(#road)"/><rect x="-20" y="22" width="110%" height="5" fill="url(#verge)"/></g></svg>
+    <div class="now" id="now" hidden><svg aria-hidden="true" width="40" height="480"><g filter="url(#rough)"><path d="M20 -8C22 120 18 300 20 440" fill="none" stroke="#fff3d0" stroke-width="5" stroke-linecap="round"/></g></svg><span class="tag"><svg aria-hidden="true" width="70" height="34" viewBox="0 0 70 34"><path d="M3 5C22 1 48 3 67 4C69 14 67 24 66 30C45 33 20 31 4 31C1 22 2 12 3 5Z" fill="#a83c25" filter="url(#brush)"/></svg><b>Now</b></span></div>
+    <div id="labels"></div>
+    <div class="ticks" id="ticks"></div>
+  </div>
+</div>
+<span class="sr" id="tip" role="tooltip"></span>
+<div class="peek" id="peek" role="tooltip"></div>
+
+<main class="wrap">
+  <p class="frame" id="frame"></p>
+  <p class="allday" id="allday" hidden></p>
+  <section aria-labelledby="dayh">
+    <h2 class="sr" id="dayh">Your day</h2>
+    <div class="detail" id="detail" tabindex="0" role="group" aria-label="Meetings, scroll sideways"></div>
+    <div class="dots" id="mlist" role="group" aria-label="Choose a meeting"></div>
+    <span class="sr" id="note" role="status"></span>
+  </section>
+
+  <section class="row lead" id="lead">
+    <h2>Push your work forward</h2>
+    <div class="body" id="push"></div>
+    <!--BURST-->
+  </section>
+
+  <section class="row todos">
+    <div><h2>Top to-dos</h2><span id="tally" class="tally"></span></div>
+    <div id="todos"></div>
+  </section>
+
+  <section class="row updates" id="news">
+    <h2>New updates</h2>
+    <div id="updates" role="list"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="made"><p id="made"></p></div>
+  <div class="love" id="love"><span>With love, for</span><span role="img" id="letters"></span></div>
+  <p class="fine"><span id="fine"></span> <button type="button" class="lnk" id="plan" data-do="plan" hidden>Have it ready every weekday</button></p>
+</footer>

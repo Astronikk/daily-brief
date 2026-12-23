@@ -1,0 +1,18 @@
+{
+  "user": {},
+  "sample": {},
+  "db": {
+    "rules": [
+      { "path": "briefs", "read": "owner", "write": "owner" },
+      { "path": "state", "read": "owner", "write": "owner" }
+    ]
+  },
+  "mcp": {
+    "servers": [
+      { "server": "Google Calendar", "tools": ["list_events"] },
+      { "server": "Gmail", "tools": ["search_threads"] },
+      { "server": "Slack", "tools": ["slack_search_public_and_private"] },
+      { "server": "Linear", "tools": ["GetCurrentUser", "ListIssues"] }
+    ]
+  }
+}

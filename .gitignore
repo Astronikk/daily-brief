@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+# Never commit a real brief
+daily-brief.json
+daily-brief-done.json
+backup-*/

@@ -1,0 +1,66 @@
+
+/* Live brief: state line, app logos, awkward days */
+[hidden]{display:none!important}
+.wait main,.wait footer,.wait #labels,.wait .asof{visibility:hidden}
+.asof{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
+.asof .lnk{font:inherit}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 26px;padding:18px var(--gut) 20px;background:var(--panel);border-top:1px solid var(--line);text-align:center;color:var(--soft)}
+.bar p{max-width:74ch;text-wrap:pretty}.bar b{color:var(--ink)}
+.bar.warn{background:var(--ticket);color:var(--ink)}
+.act{color:var(--ink);min-height:44px;padding:0 24px;border:2px dashed var(--amber2);background:var(--amber);font:700 18px/1 var(--serif);transition:background .15s,color .15s}
+.act:hover{background:var(--ink);border-color:var(--amber);color:var(--ticket)}
+.bar .lnk,.fine .lnk{min-height:44px;text-decoration-color:currentColor}
+.read{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;width:100%;font-size:15px}
+.read li{display:inline-flex;align-items:center;gap:8px}
+.read li:not(.ok):not(.no) .ic{animation:breathe 1.4s ease-in-out infinite alternate}
+.read .no{color:var(--red)}
+@keyframes breathe{to{opacity:.35}}
+.ic{flex:none;display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:.28em;background:#e6dccd;color:var(--soft);font:600 .72em/1 var(--sans);font-size:max(10px,.72em)}
+.ic.ok{background:none;font-size:inherit;width:auto;height:1.05em}
+.ic img{display:block;height:100%;width:auto}
+.chip{max-width:100%}
+.chip .cl{overflow:hidden;text-overflow:ellipsis}
+.chip.tracker .cl{position:relative;top:1px}
+.chip .ic.ok{height:15px}
+span.chip:hover{background:var(--chip)!important;padding:7px 14px 7px 12px!important;margin:0!important}
+.app .ic{vertical-align:-.12em;margin-right:.24em;font-size:.5em;width:1.7em;height:1.7em}
+.app .ic.ok{font-size:inherit;width:auto;height:.88em}
+.app .ic{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.app:hover .ic{transform:rotate(-14deg) scale(1.18)}
+.slip .src{margin-top:16px}.ticket .chip{background:#fffaf0}
+.dbody h3,.who,.what,.item h3,.item p,.lead h3,.lead p,.lead li{overflow-wrap:anywhere}
+.flag .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word}
+.allday{margin:-14px 0 30px;text-align:center;font:400 17px/1.5 var(--mono);color:var(--soft)}
+.dots{flex-wrap:wrap}
+.lead.plain{padding-bottom:var(--pad)}
+.love{flex-wrap:wrap}.love>span:last-child{flex-wrap:wrap;justify-content:center}
+@media(min-width:640px){
+.tight .flag{width:108px;padding:0 6px 2px 11px}.tight .flag.flip{margin-left:-108px}
+.tight .flag .t{font-size:14.5px;-webkit-line-clamp:2}.tight .flag time{font-size:13px}
+}
+@media(max-width:639px){
+#labels:empty,#labels:not(:has(.m)){height:300px;padding:0}
+.top{font-size:14px}.bar{padding-block:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){.read .ic{animation:none!important}.app:hover .ic{transform:none}}
+.asof{align-items:baseline}.asof>span:empty{display:none}
+.frame[hidden]~section{margin-top:36px}.allday:not([hidden])~section{margin-top:0}
+.on .flag{z-index:3}.flag:hover{z-index:4}
+@media(min-width:960px){.lead:not(.plain){min-height:300px}}
+@media(max-width:639px){#labels{grid-template-columns:minmax(0,1fr)}.flag .t{overflow-wrap:anywhere}}
+/* Ticket chips make room for the arrow too, as the to-do chips do */
+@media(hover:hover){.slip .src a.chip:hover{padding-right:22px;margin-right:-8px;background:#ffe6ae}}
+.chip.tracker .sr{position:absolute}
+/* Refresh: an icon beside the time, with a full-size tap area that takes no extra room */
+.asof{align-items:center;flex-wrap:nowrap;gap:0 10px}
+.again{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-12px -12px -12px -10px;border-radius:50%;color:var(--soft);transition:color .15s}
+.again svg{width:1.05em;height:1.05em;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.again:hover{color:var(--ink)}
+@media(hover:hover){.again:hover svg{transform:rotate(180deg)}}
+@media(max-width:639px){.top{font-size:13px;gap:10px}.top p{white-space:nowrap}}
+@media(max-width:639px){.again svg{width:17px;height:17px}}
+.again svg{width:1.1em;height:1.1em}
+@media(max-width:639px){.again svg{width:17px;height:17px}}
+.again.spin{cursor:default;color:var(--ink)}
+.again.spin svg{transform:none!important;animation:round 1.1s linear infinite}
+@keyframes round{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.again.spin svg{animation:none}}
